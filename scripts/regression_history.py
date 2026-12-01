@@ -1,14 +1,15 @@
-"""对 F:\\00-软著撰写 下全部历史材料跑一遍校验，作为脚本回归测试。
+"""对历史材料根目录下全部材料跑一遍校验，作为脚本回归测试。
 
 用途：脚本本身改动后，用已知有缺陷的历史材料验证检出能力没有退化。
 预期：8 套材料全部应被检出问题（主要功能字数不足、行数密度不达标等）。
 
 用法：
-    python regression_history.py <软著撰写根目录>
+    python regression_history.py <历史材料根目录>
 """
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -60,7 +61,12 @@ def find_docs(root: Path) -> list[dict]:
 
 
 def main(argv: list[str]) -> int:
-    root = Path(argv[1]) if len(argv) > 1 else Path(r"F:\00-软著撰写")
+    parser = argparse.ArgumentParser(
+        description="对历史材料根目录下全部材料跑一遍校验，作为脚本回归测试。"
+    )
+    parser.add_argument("root", type=Path, help="历史材料根目录")
+    args = parser.parse_args(argv[1:])
+    root = args.root
     groups = find_docs(root)
     print(f"发现 {len(groups)} 组材料\n")
 
