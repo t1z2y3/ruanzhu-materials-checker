@@ -1,0 +1,15 @@
+{
+  "_说明": "用户手册模块名 -> 源代码路径关键字。每个模块的值是关键字数组，命中任一即视为该模块在源代码中有体现。本文件需要按项目实际情况填写，模型读代码后填写，不能由脚本猜。",
+  "_示例": {
+    "启动引导与主界面": ["MainMenu/Scripts", "StartScene", "MainMenuManager"],
+    "会员、登录与支付": ["HuaweiAuth", "HuaweiPay", "HuaweiBridge"]
+  },
+  "启动引导与主界面": ["MainMenu/Scripts"],
+  "空中幼儿园": ["KZYEY"],
+  "动物大世界": ["DWDSJ"],
+  "趣味找规律": ["QWZGL"],
+  "小小修理工": ["XXXLG"],
+  "数字乐园": ["SZLY"],
+  "设置与家长中心": ["ParentsCtrl", "SettingPanel", "ParentLock"],
+  "会员、登录与支付": ["HuaweiAuth", "HuaweiPay", "LoginPanel", "YYUserManager"]
+}
